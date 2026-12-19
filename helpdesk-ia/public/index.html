@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HelpDesk IA</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>HelpDesk IA</h1>
+    <div id="userbox" hidden><span id="whoami"></span> <button id="logout" class="secondary">Salir</button></div>
+  </header>
+  <p id="msg" role="alert" hidden></p>
+
+  <main>
+    <section id="auth" class="card">
+      <h2>Ingresar</h2>
+      <form id="loginForm">
+        <label>Correo <input type="text" name="email" autocomplete="username" required></label>
+        <label>Contraseña <input type="password" name="password" autocomplete="current-password" required></label>
+        <button type="submit">Entrar</button>
+      </form>
+      <h2>Crear cuenta de cliente</h2>
+      <form id="registerForm">
+        <label>Nombre <input type="text" name="nombre" required minlength="2" maxlength="100"></label>
+        <label>Correo <input type="email" name="email" required></label>
+        <label>Contraseña (mín. 8) <input type="password" name="password" required minlength="8" maxlength="72" autocomplete="new-password"></label>
+        <button type="submit">Registrarme</button>
+      </form>
+    </section>
+
+    <div id="app" hidden>
+      <section id="newTicketBox" class="card" hidden>
+        <h2>Nuevo ticket</h2>
+        <form id="ticketForm">
+          <label>Asunto <input type="text" name="asunto" required minlength="5" maxlength="120"></label>
+          <label>Descripción <textarea name="descripcion" required minlength="10" maxlength="4000" rows="4"></textarea></label>
+          <button type="submit">Crear ticket</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Tickets</h2>
+        <ul id="ticketList"></ul>
+      </section>
+
+      <section id="detail" class="card" hidden></section>
+    </div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
